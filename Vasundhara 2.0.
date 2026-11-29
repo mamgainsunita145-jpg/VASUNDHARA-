@@ -1,0 +1,1935 @@
+```html
+<!DOCTYPE html>
+<html lang="hi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>वसुन्धरा (VASUNDHARA) — AI स्मार्ट मिट्टी एवं फसल चिकित्सक</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        hindi: ['"Noto Sans Devanagari"', 'sans-serif'],
+                    },
+                    colors: {
+                        forest: {
+                            950: '#04120d',
+                            900: '#071d15',
+                            800: '#0c2e22',
+                            700: '#134634',
+                        },
+                        earth: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Agritech Dark-Emerald & Warm-Earth Aesthetic */
+        body {
+            background: radial-gradient(circle at top right, #0c2e22 0%, #061711 45%, #030d09 100%);
+            color: #ecfdf5;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        .glass-card {
+            background: rgba(10, 34, 25, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(52, 211, 153, 0.16);
+        }
+
+        .glass-header {
+            background: rgba(4, 18, 13, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+        }
+
+        /* Smooth SVG Gauge Animation */
+        .gauge-ring {
+            transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.35s ease;
+        }
+
+        /* Custom Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(16, 185, 129, 0.18);
+            outline: none;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+            border: 3px solid #04120d;
+            box-shadow: 0 0 12px rgba(251, 191, 36, 0.45);
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:active {
+            transform: scale(1.18);
+        }
+
+        /* Pulsing Voice Recording Animation */
+        @keyframes mic-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75); }
+            70% { box-shadow: 0 0 0 14px rgba(239, 68, 68, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+        }
+        .mic-active {
+            animation: mic-pulse 1.4s infinite;
+            background-color: #dc2626 !important;
+            border-color: #fca5a5 !important;
+            color: #ffffff !important;
+        }
+
+        /* Hide scrollbars cleanly for horizontal chips */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Code block scrollbar */
+        .code-scroll::-webkit-scrollbar {
+            height: 6px;
+            width: 6px;
+        }
+        .code-scroll::-webkit-scrollbar-thumb {
+            background: rgba(52, 211, 153, 0.35);
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-emerald-500/30 selection:text-emerald-100 pb-14">
+
+    <!-- ==================== 1. HEADER & STATUS BAR ==================== -->
+    <header class="glass-header sticky top-0 z-40 shadow-2xl shadow-black/40">
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 py-3">
+            <div class="flex flex-wrap items-center justify-between gap-2.5">
+
+                <!-- Brand Logo (Leaf + Microchip Aesthetic) -->
+                <div class="flex items-center gap-2.5">
+                    <div class="relative w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-emerald-800/40 to-amber-500/20 border border-emerald-400/40 flex items-center justify-center shadow-lg shadow-emerald-950/60 shrink-0">
+                        <i data-lucide="sprout" class="w-6 h-6 text-emerald-300"></i>
+                        <i data-lucide="cpu" class="w-3.5 h-3.5 text-amber-300 absolute -bottom-1 -right-1 bg-forest-950 rounded-md p-0.5 border border-amber-400/50"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white leading-tight font-hindi">
+                                वसुन्धरा <span class="text-emerald-400 font-sans text-sm sm:text-base font-bold">(VASUNDHARA)</span>
+                            </h1>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-emerald-200/80 font-hindi font-medium">
+                            AI स्मार्ट मिट्टी एवं फसल चिकित्सक
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Header Action Buttons -->
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <button onclick="openHardwareModal()" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 active:scale-95 text-forest-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition font-hindi">
+                        <span>🔌</span>
+                        <span>स्टिक जोड़ें</span>
+                    </button>
+
+                    <button onclick="openEspCodeModal()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-forest-800/90 hover:bg-forest-700 active:scale-95 border border-emerald-500/30 text-emerald-100 font-bold text-xs sm:text-sm transition font-hindi">
+                        <span>💻</span>
+                        <span class="hidden xs:inline sm:inline">ESP32 कोड</span>
+                    </button>
+
+                    <button onclick="openSettingsModal()" aria-label="सेटिंग्स" class="relative flex items-center gap-1 px-2.5 py-2 rounded-xl bg-forest-800/90 hover:bg-forest-700 active:scale-95 border border-amber-400/30 text-amber-200 font-bold text-xs sm:text-sm transition font-hindi">
+                        <span>⚙️</span>
+                        <span class="hidden sm:inline">सेटिंग्स</span>
+                        <span id="settingsKeyDot" class="w-2 h-2 rounded-full bg-emerald-400 absolute -top-0.5 -right-0.5 border border-forest-950"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Live Connection Status Pill Bar -->
+            <div class="mt-2.5 pt-2 border-t border-emerald-500/15 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+                <div id="connectionPill" class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-semibold font-hindi">
+                    <span id="statusDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span id="statusText">डिस्कनेक्टेड (टेस्ट बेंच मोड सक्रिय)</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button id="quickDisconnectBtn" onclick="disconnectHardware()" class="hidden px-2.5 py-1 rounded-full bg-red-500/20 hover:bg-red-500/30 border border-red-400/40 text-red-200 font-bold transition font-hindi">
+                        डिस्कनेक्ट करें
+                    </button>
+                    <span class="text-emerald-300/70 font-medium hidden sm:inline">Gemini AI Live</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN DASHBOARD CONTAINER ==================== -->
+    <main class="max-w-4xl mx-auto px-3 sm:px-5 pt-4 space-y-4">
+
+        <!-- ZERO-FAKE HARDWARE GATEKEEPER BANNER (Shown when Moisture < 5%) -->
+        <section id="gatekeeperBanner" class="hidden rounded-2xl bg-red-950/85 border-2 border-red-500 p-4 shadow-xl shadow-red-950/50 flex items-start gap-3">
+            <div class="p-2 rounded-xl bg-red-500/20 text-red-300 shrink-0 mt-0.5">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <div>
+                <h2 class="text-sm sm:text-base font-extrabold text-red-200 font-hindi">
+                    Zero-Fake हार्डवेयर सुरक्षा सक्रिय
+                </h2>
+                <p class="text-xs sm:text-sm text-red-100/95 font-hindi mt-1 leading-relaxed">
+                    ⚠️ प्रोब हवा में है! कृपया वसुन्धरा स्टिक को मिट्टी में कम से कम 3 इंच गहरा गाड़ें। हवा में नकली रिपोर्ट नहीं बनेगी।
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 2. LIVE SENSOR DASHBOARD (3 SVG GAUGES) ==================== -->
+        <section aria-label="लाइव मिट्टी सेंसर डैशबोर्ड" class="grid grid-cols-3 gap-2.5 sm:gap-4">
+
+            <!-- Gauge 1: मिट्टी की नमी (Soil Moisture 0-100%) -->
+            <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center shadow-lg">
+                <div class="text-[11px] sm:text-xs font-bold text-emerald-200/90 font-hindi leading-tight">
+                    मिट्टी की नमी
+                </div>
+                <div class="text-[10px] text-emerald-400/70 font-semibold tracking-wide">Soil Moisture</div>
+
+                <div class="relative w-20 h-20 sm:w-28 sm:h-28 my-2 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 110 110">
+                        <circle cx="55" cy="55" r="44" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none" />
+                        <circle id="ringMoisture" class="gauge-ring" cx="55" cy="55" r="44" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="276.46" stroke-dashoffset="105" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="valMoisture" class="text-lg sm:text-2xl font-extrabold text-white">62%</span>
+                    </div>
+                </div>
+                <span id="badgeMoisture" class="text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-hindi">
+                    आदर्श नमी
+                </span>
+            </div>
+
+            <!-- Gauge 2: जड़ का तापमान (Root Temp 0-55°C) -->
+            <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center shadow-lg">
+                <div class="text-[11px] sm:text-xs font-bold text-emerald-200/90 font-hindi leading-tight">
+                    जड़ का तापमान
+                </div>
+                <div class="text-[10px] text-emerald-400/70 font-semibold tracking-wide">Root Temp</div>
+
+                <div class="relative w-20 h-20 sm:w-28 sm:h-28 my-2 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 110 110">
+                        <circle cx="55" cy="55" r="44" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none" />
+                        <circle id="ringTemp" class="gauge-ring" cx="55" cy="55" r="44" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="276.46" stroke-dashoffset="155" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="valTemp" class="text-lg sm:text-2xl font-extrabold text-white">24°C</span>
+                    </div>
+                </div>
+                <span id="badgeTemp" class="text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-hindi">
+                    अनुकूल ताप
+                </span>
+            </div>
+
+            <!-- Gauge 3: जैव-उर्वरता / EC (0-2000 µS/cm) -->
+            <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center text-center shadow-lg">
+                <div class="text-[11px] sm:text-xs font-bold text-emerald-200/90 font-hindi leading-tight">
+                    जैव-उर्वरता / EC
+                </div>
+                <div class="text-[10px] text-emerald-400/70 font-semibold tracking-wide">TDS-EC Index</div>
+
+                <div class="relative w-20 h-20 sm:w-28 sm:h-28 my-2 flex items-center justify-center">
+                    <svg class="w-full h-full -rotate-90" viewBox="0 0 110 110">
+                        <circle cx="55" cy="55" r="44" stroke="rgba(255,255,255,0.08)" stroke-width="10" fill="none" />
+                        <circle id="ringEC" class="gauge-ring" cx="55" cy="55" r="44" stroke="#10b981" stroke-width="10" stroke-linecap="round" fill="none" stroke-dasharray="276.46" stroke-dashoffset="158" />
+                    </svg>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center">
+                        <span id="valEC" class="text-base sm:text-xl font-extrabold text-white">850</span>
+                        <span class="text-[9px] text-emerald-300/80 font-semibold">µS/cm</span>
+                    </div>
+                </div>
+                <span id="badgeEC" class="text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 font-hindi">
+                    उत्तम पोषण
+                </span>
+            </div>
+        </section>
+
+        <!-- ==================== 3. CROP INPUT & VOICE SEARCH SECTION ==================== -->
+        <section class="glass-card rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="cropInput" class="text-sm sm:text-base font-extrabold text-white font-hindi flex items-center gap-2">
+                    <i data-lucide="wheat" class="w-5 h-5 text-amber-400"></i>
+                    फसल चुनें या किसी भी फसल का नाम लिखें / बोलें
+                </label>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">
+                    100% Dynamic AI Analysis
+                </span>
+            </div>
+
+            <!-- Input Row + Hindi Voice Microphone -->
+            <div class="flex items-stretch gap-2">
+                <div class="relative flex-1">
+                    <input
+                        type="text"
+                        id="cropInput"
+                        value="टमाटर (Tomato)"
+                        placeholder="फसल का नाम लिखें या बोलें (जैसे: टमाटर, मंडुआ, केसर, ड्रैगन फ्रूट, गुलाब...)"
+                        onkeydown="if(event.key === 'Enter') analyzeSoilWithAI()"
+                        class="w-full h-full px-4 py-3.5 rounded-xl bg-forest-950/85 border border-emerald-500/35 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 focus:outline-none text-sm sm:text-base font-semibold text-white placeholder:text-emerald-200/40 font-hindi transition"
+                    />
+                </div>
+                <button
+                    id="micBtn"
+                    onclick="startVoiceRecognition()"
+                    title="हिंदी में फसल का नाम बोलें"
+                    class="px-3.5 sm:px-4 py-3 rounded-xl bg-forest-800 hover:bg-forest-700 active:scale-95 border border-emerald-400/35 text-emerald-100 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition shrink-0 font-hindi"
+                >
+                    <span>🎙️</span>
+                    <span>बोलें</span>
+                </button>
+            </div>
+
+            <!-- Voice Listening Indicator -->
+            <div id="voiceListeningBar" class="hidden flex items-center gap-2 text-xs font-bold text-red-300 bg-red-950/60 border border-red-500/40 px-3 py-2 rounded-xl font-hindi">
+                <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                <span>सुन रहा हूँ... कृपया हिंदी में फसल का नाम बोलें (जैसे: "टमाटर", "केसर", "स्ट्रॉबेरी")</span>
+            </div>
+
+            <!-- Quick-Select Popular Crop Chips -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <button onclick="selectCropChip('टमाटर (Tomato)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🍅 टमाटर</button>
+                <button onclick="selectCropChip('मंडुआ / रागी (Ragi)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🥣 मंडुआ / रागी</button>
+                <button onclick="selectCropChip('गेहूँ (Wheat)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🌾 गेहूँ</button>
+                <button onclick="selectCropChip('आलू (Potato)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🥔 आलू</button>
+                <button onclick="selectCropChip('केसर (Saffron)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🌸 केसर</button>
+                <button onclick="selectCropChip('स्ट्रॉबेरी (Strawberry)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🍓 स्ट्रॉबेरी</button>
+                <button onclick="selectCropChip('भिंडी (Okra)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🫑 भिंडी</button>
+                <button onclick="selectCropChip('धान (Paddy)')" class="shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold bg-forest-800/90 hover:bg-emerald-600 hover:text-forest-950 text-emerald-100 border border-emerald-500/30 transition font-hindi">🌱 धान</button>
+            </div>
+
+            <!-- Primary CTA Button -->
+            <button
+                id="analyzeCtaBtn"
+                onclick="analyzeSoilWithAI()"
+                class="w-full py-3.5 sm:py-4 px-5 rounded-xl bg-gradient-to-r from-amber-400 via-amber-500 to-orange-500 hover:from-amber-300 hover:to-orange-400 active:scale-[0.99] disabled:opacity-45 disabled:cursor-not-allowed text-forest-950 font-extrabold text-sm sm:text-base shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2 transition font-hindi"
+            >
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+                <span id="analyzeBtnText">✨ AI से मिट्टी जाँचें और 3-दिन का प्लान बनाएं</span>
+            </button>
+        </section>
+
+        <!-- ==================== 4. TRUE LIVE AI REPORT & 3-DAY ACTION PLAN ==================== -->
+        <section id="aiReportContainer" class="glass-card rounded-2xl overflow-hidden shadow-2xl">
+            <!-- Report Header -->
+            <div class="bg-gradient-to-r from-emerald-900/90 via-forest-800 to-emerald-950 px-4 sm:px-5 py-3.5 border-b border-emerald-500/20 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="clipboard-check" class="w-5 h-5 text-amber-400"></i>
+                    <h2 id="reportHeading" class="text-sm sm:text-base font-extrabold text-white font-hindi">
+                        वसुन्धरा AI मृदा एवं फसल रिपोर्ट
+                    </h2>
+                </div>
+
+                <!-- Hindi Speech Output Button -->
+                <button
+                    id="speakReportBtn"
+                    onclick="toggleSpeechReport()"
+                    disabled
+                    class="px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 disabled:opacity-40 active:scale-95 text-forest-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-md transition font-hindi"
+                >
+                    <span id="speakBtnLabel">🔊 हिंदी में रिपोर्ट सुनें</span>
+                </button>
+            </div>
+
+            <!-- Initial Welcome / Empty State -->
+            <div id="reportEmptyState" class="p-6 sm:p-8 text-center space-y-2.5">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center mx-auto text-emerald-300">
+                    <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-white font-hindi">लाइव AI जांच के लिए तैयार</h3>
+                <p class="text-xs sm:text-sm text-emerald-200/75 max-w-md mx-auto font-hindi leading-relaxed">
+                    ऊपर किसी भी फसल का नाम लिखें या बोलें और <strong>"✨ AI से मिट्टी जाँचें"</strong> बटन दबाएं। Gemini AI आपकी मिट्टी के लाइव डेटा और फसल की वास्तविक ज़रूरतों की तुलना कर 3-दिवसीय कार्ययोजना तैयार करेगा।
+                </p>
+            </div>
+
+            <!-- Loading State -->
+            <div id="reportLoadingState" class="hidden p-8 text-center space-y-3">
+                <div class="w-11 h-11 border-4 border-emerald-500/25 border-t-amber-400 rounded-full animate-spin mx-auto"></div>
+                <p class="text-sm sm:text-base font-bold text-amber-300 font-hindi">
+                    कृषि वैज्ञानिक AI आपकी मिट्टी और फसल का लाइव विश्लेषण कर रहा है...
+                </p>
+                <p class="text-xs text-emerald-200/70 font-hindi">
+                    नमी, तापमान और जैव-उर्वरता की फसल की आदर्श ज़रूरत से तुलना जारी है
+                </p>
+            </div>
+
+            <!-- Error State -->
+            <div id="reportErrorState" class="hidden p-6 text-center space-y-3">
+                <div class="w-12 h-12 rounded-2xl bg-red-500/20 border border-red-400/40 flex items-center justify-center mx-auto text-red-300">
+                    <i data-lucide="wifi-off" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-sm sm:text-base font-bold text-red-200 font-hindi">AI सर्वर से संपर्क नहीं हो सका</h3>
+                <p id="reportErrorMsg" class="text-xs sm:text-sm text-red-100/85 max-w-md mx-auto font-hindi leading-relaxed">
+                    कृपया अपना इंटरनेट कनेक्शन जांचें या ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर अपनी फ्री Google Gemini API Key जोड़ें।
+                </p>
+                <button onclick="openSettingsModal()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-forest-950 font-extrabold text-xs sm:text-sm font-hindi transition">
+                    ⚙️ API Key सेटिंग्स खोलें
+                </button>
+            </div>
+
+            <!-- Populated AI Report State -->
+            <div id="reportResultState" class="hidden p-4 sm:p-5 space-y-5">
+
+                <!-- Top Verdict + Suitability Score -->
+                <div class="rounded-2xl bg-forest-950/75 border border-emerald-500/25 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="resCropName" class="text-base sm:text-lg font-extrabold text-white font-hindi">टमाटर (Tomato)</span>
+                            <span id="resSoilStatus" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-hindi">
+                                उत्तम स्थिति
+                            </span>
+                        </div>
+                        <p id="resSummary" class="text-xs sm:text-sm text-emerald-100/90 font-hindi leading-relaxed">
+                            <!-- Filled by Gemini AI -->
+                        </p>
+                    </div>
+
+                    <!-- Suitability Score Badge -->
+                    <div class="shrink-0 flex sm:flex-col items-center justify-between sm:justify-center gap-2 px-4 py-3 rounded-2xl bg-gradient-to-br from-emerald-900/70 to-forest-900 border border-emerald-400/30 min-w-[115px]">
+                        <span class="text-[11px] font-bold text-emerald-300/90 font-hindi">उपयुक्तता स्कोर</span>
+                        <div class="flex items-baseline gap-0.5">
+                            <span id="resScore" class="text-2xl sm:text-3xl font-extrabold text-amber-400">85</span>
+                            <span class="text-xs font-bold text-emerald-300">/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Comparison Table: आपकी मिट्टी vs इस फसल की आदर्श ज़रूरत -->
+                <div class="rounded-2xl border border-emerald-500/20 overflow-hidden bg-forest-950/50">
+                    <div class="px-4 py-2.5 bg-emerald-900/40 border-b border-emerald-500/20 flex items-center gap-2">
+                        <i data-lucide="scale" class="w-4 h-4 text-amber-400"></i>
+                        <h3 class="text-xs sm:text-sm font-extrabold text-emerald-100 font-hindi">
+                            तुलनात्मक चार्ट: आपकी मिट्टी बनाम इस फसल की आदर्श ज़रूरत
+                        </h3>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="border-b border-emerald-500/15 text-emerald-300/80 font-hindi">
+                                    <th class="py-2.5 px-3 sm:px-4 font-bold">पैरामीटर</th>
+                                    <th class="py-2.5 px-3 sm:px-4 font-bold">आपकी वर्तमान मिट्टी</th>
+                                    <th class="py-2.5 px-3 sm:px-4 font-bold">इस फसल की आदर्श ज़रूरत</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-emerald-500/10 font-hindi">
+                                <tr>
+                                    <td class="py-2.5 px-3 sm:px-4 font-semibold text-emerald-100">💧 मिट्टी की नमी</td>
+                                    <td id="cmpCurMoisture" class="py-2.5 px-3 sm:px-4 font-extrabold text-white">62%</td>
+                                    <td id="cmpIdealMoisture" class="py-2.5 px-3 sm:px-4 font-bold text-amber-300">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 sm:px-4 font-semibold text-emerald-100">🌡️ जड़ का तापमान</td>
+                                    <td id="cmpCurTemp" class="py-2.5 px-3 sm:px-4 font-extrabold text-white">24°C</td>
+                                    <td id="cmpIdealTemp" class="py-2.5 px-3 sm:px-4 font-bold text-amber-300">--</td>
+                                </tr>
+                                <tr>
+                                    <td class="py-2.5 px-3 sm:px-4 font-semibold text-emerald-100">⚡ जैव-उर्वरता (EC)</td>
+                                    <td id="cmpCurEC" class="py-2.5 px-3 sm:px-4 font-extrabold text-white">850 µS/cm</td>
+                                    <td id="cmpIdealEC" class="py-2.5 px-3 sm:px-4 font-bold text-amber-300">--</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 3-Day Action Plan Visual Cards -->
+                <div class="space-y-3">
+                    <h3 class="text-sm sm:text-base font-extrabold text-white font-hindi flex items-center gap-2">
+                        <i data-lucide="calendar-check-2" class="w-5 h-5 text-emerald-400"></i>
+                        किसान के लिए 3-दिवसीय कार्ययोजना (3-Day Action Plan)
+                    </h3>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <!-- Day 1 Card -->
+                        <div class="rounded-2xl bg-gradient-to-b from-emerald-900/45 to-forest-950/80 border border-emerald-500/30 p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-forest-950 text-xs font-extrabold font-hindi">दिन 1 (Day 1)</span>
+                                <i data-lucide="droplets" class="w-4 h-4 text-emerald-300"></i>
+                            </div>
+                            <h4 id="day1Title" class="text-sm font-extrabold text-emerald-200 font-hindi">--</h4>
+                            <ul id="day1Actions" class="space-y-1.5 text-xs sm:text-sm text-emerald-50/90 font-hindi list-disc pl-4 leading-relaxed"></ul>
+                        </div>
+
+                        <!-- Day 2 Card -->
+                        <div class="rounded-2xl bg-gradient-to-b from-amber-900/35 to-forest-950/80 border border-amber-500/30 p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-400 text-forest-950 text-xs font-extrabold font-hindi">दिन 2 (Day 2)</span>
+                                <i data-lucide="leaf" class="w-4 h-4 text-amber-300"></i>
+                            </div>
+                            <h4 id="day2Title" class="text-sm font-extrabold text-amber-200 font-hindi">--</h4>
+                            <ul id="day2Actions" class="space-y-1.5 text-xs sm:text-sm text-emerald-50/90 font-hindi list-disc pl-4 leading-relaxed"></ul>
+                        </div>
+
+                        <!-- Day 3 Card -->
+                        <div class="rounded-2xl bg-gradient-to-b from-sky-900/35 to-forest-950/80 border border-sky-400/30 p-4 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-sky-400 text-forest-950 text-xs font-extrabold font-hindi">दिन 3 (Day 3)</span>
+                                <i data-lucide="shield-check" class="w-4 h-4 text-sky-300"></i>
+                            </div>
+                            <h4 id="day3Title" class="text-sm font-extrabold text-sky-200 font-hindi">--</h4>
+                            <ul id="day3Actions" class="space-y-1.5 text-xs sm:text-sm text-emerald-50/90 font-hindi list-disc pl-4 leading-relaxed"></ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==================== 6. COLLAPSIBLE TEST BENCH / DEMO SIMULATOR ==================== -->
+        <section class="glass-card rounded-2xl overflow-hidden shadow-lg">
+            <button onclick="toggleTestBench()" class="w-full px-4 sm:px-5 py-3.5 flex items-center justify-between text-left hover:bg-emerald-900/25 transition">
+                <div class="flex items-center gap-2.5">
+                    <span class="p-1.5 rounded-lg bg-amber-400/15 text-amber-300 border border-amber-400/30">🧪</span>
+                    <div>
+                        <h2 class="text-sm sm:text-base font-extrabold text-white font-hindi">
+                            टेस्ट बेंच (डेमो सिम्युलेटर)
+                        </h2>
+                        <p class="text-[11px] text-emerald-200/70 font-hindi">
+                            बिना हार्डवेयर या विज्ञान प्रदर्शनी डेमो के लिए सेंसर वैल्यू बदलें
+                        </p>
+                    </div>
+                </div>
+                <i id="testBenchChevron" data-lucide="chevron-down" class="w-5 h-5 text-emerald-300 transition-transform duration-200 rotate-180"></i>
+            </button>
+
+            <div id="testBenchBody" class="px-4 sm:px-5 pb-5 pt-2 border-t border-emerald-500/15 space-y-4">
+                <!-- 4 Exhibition Presets -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                    <button onclick="applyPreset(14, 35, 220, 'सूखी मिट्टी')" class="px-3 py-2.5 rounded-xl bg-orange-950/60 hover:bg-orange-900/70 border border-orange-500/35 text-orange-200 text-xs font-bold transition font-hindi text-center">
+                        🏜️ सूखी मिट्टी
+                    </button>
+                    <button onclick="applyPreset(62, 24, 850, 'आदर्श जैविक मिट्टी')" class="px-3 py-2.5 rounded-xl bg-emerald-950/70 hover:bg-emerald-900/70 border border-emerald-400/40 text-emerald-200 text-xs font-bold transition font-hindi text-center">
+                        🌱 आदर्श जैविक मिट्टी
+                    </button>
+                    <button onclick="applyPreset(91, 21, 1750, 'अधिक पानी व लवण')" class="px-3 py-2.5 rounded-xl bg-sky-950/70 hover:bg-sky-900/70 border border-sky-400/35 text-sky-200 text-xs font-bold transition font-hindi text-center">
+                        💧 अधिक पानी व लवण
+                    </button>
+                    <button onclick="applyPreset(2, 28, 0, 'हवा में प्रोब (Zero-Fake टेस्ट)')" class="px-3 py-2.5 rounded-xl bg-red-950/70 hover:bg-red-900/70 border border-red-400/40 text-red-200 text-xs font-bold transition font-hindi text-center">
+                        🌬️ हवा में प्रोब (Zero-Fake)
+                    </button>
+                </div>
+
+                <!-- 3 Smooth Sliders -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+                    <div class="bg-forest-950/60 p-3 rounded-xl border border-emerald-500/15">
+                        <div class="flex justify-between text-xs font-bold mb-2 font-hindi">
+                            <span class="text-emerald-200">मिट्टी की नमी</span>
+                            <span id="slMoistureLbl" class="text-amber-300">62%</span>
+                        </div>
+                        <input type="range" id="slMoisture" min="0" max="100" value="62" oninput="onSliderInput()">
+                    </div>
+
+                    <div class="bg-forest-950/60 p-3 rounded-xl border border-emerald-500/15">
+                        <div class="flex justify-between text-xs font-bold mb-2 font-hindi">
+                            <span class="text-emerald-200">जड़ का तापमान</span>
+                            <span id="slTempLbl" class="text-amber-300">24°C</span>
+                        </div>
+                        <input type="range" id="slTemp" min="5" max="50" step="0.5" value="24" oninput="onSliderInput()">
+                    </div>
+
+                    <div class="bg-forest-950/60 p-3 rounded-xl border border-emerald-500/15">
+                        <div class="flex justify-between text-xs font-bold mb-2 font-hindi">
+                            <span class="text-emerald-200">जैव-उर्वरता / EC</span>
+                            <span id="slECLbl" class="text-amber-300">850 µS/cm</span>
+                        </div>
+                        <input type="range" id="slEC" min="0" max="2000" step="10" value="850" oninput="onSliderInput()">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== 5. 3-IN-1 HARDWARE CONNECTION MODAL ==================== -->
+    <div id="hardwareModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-forest-900 border border-emerald-500/35 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+            <!-- Modal Header -->
+            <div class="px-5 py-4 bg-forest-950/90 border-b border-emerald-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">🔌</span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white font-hindi">वसुन्धरा ESP32 स्टिक जोड़ें (3-in-1)</h3>
+                        <p class="text-[11px] text-emerald-300/80 font-hindi">Bluetooth, Wi-Fi या USB OTG में से कोई भी तरीका चुनें</p>
+                    </div>
+                </div>
+                <button onclick="closeModal('hardwareModal')" class="p-1.5 rounded-lg hover:bg-emerald-800/40 text-emerald-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- 3 Tabs -->
+            <div class="grid grid-cols-3 border-b border-emerald-500/20 bg-forest-950/50 text-xs sm:text-sm font-bold font-hindi">
+                <button id="tabBtnBle" onclick="switchHwTab('ble')" class="py-3 px-2 border-b-2 border-amber-400 text-amber-300 bg-emerald-900/30 transition">
+                    🔵 Bluetooth BLE
+                </button>
+                <button id="tabBtnWifi" onclick="switchHwTab('wifi')" class="py-3 px-2 border-b-2 border-transparent text-emerald-200/70 hover:text-white transition">
+                    📶 Wi-Fi / Hotspot
+                </button>
+                <button id="tabBtnUsb" onclick="switchHwTab('usb')" class="py-3 px-2 border-b-2 border-transparent text-emerald-200/70 hover:text-white transition">
+                    🔌 USB OTG
+                </button>
+            </div>
+
+            <!-- Tab Content Area -->
+            <div class="p-5 space-y-4">
+
+                <!-- TAB 1: Bluetooth BLE -->
+                <div id="hwTabBle" class="space-y-4">
+                    <p class="text-xs sm:text-sm text-emerald-100/90 font-hindi leading-relaxed">
+                        बिना तार के सीधे मोबाइल Chrome से <strong>VASUNDHARA_STICK</strong> (ESP32 BLE) को जोड़ें।
+                    </p>
+
+                    <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 text-[11px] text-amber-200/95 font-hindi space-y-1 leading-relaxed">
+                        <div>📍 <strong>ज़रूरी जाँच (Android फोन के लिए):</strong></div>
+                        <div>1. फोन का <strong>Bluetooth</strong> और <strong>Location (GPS)</strong> दोनों ON रखें, वरना Android में ESP32 स्कैन नहीं होता।</div>
+                        <div>2. इसे WhatsApp/Google ऐप के बजाय सीधे <strong>Google Chrome</strong> ब्राउज़र में खोलें।</div>
+                    </div>
+
+                    <div id="bleLiveFeedback" class="hidden p-3 rounded-xl bg-emerald-950/90 border border-emerald-400/40 text-xs font-bold text-emerald-200 font-hindi flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0"></span>
+                        <span id="bleLiveFeedbackText">🔍 ESP32 खोजा जा रहा है...</span>
+                    </div>
+
+                    <label class="flex items-start gap-2.5 p-3 rounded-xl bg-forest-950/70 border border-emerald-500/25 cursor-pointer">
+                        <input type="checkbox" id="bleShowAllCheckbox" checked class="mt-0.5 w-4 h-4 accent-amber-400 rounded">
+                        <span class="text-xs text-emerald-100 font-hindi leading-snug">
+                            <strong>सभी ब्लूटूथ डिवाइस दिखाएं (Universal Scan)</strong><br>
+                            <span class="text-emerald-300/75">इसे ऑन रखने पर कोई भी ESP32 डिवाइस लिस्ट में तुरंत दिख जाएगा।</span>
+                        </span>
+                    </label>
+
+                    <button id="bleConnectActionBtn" onclick="connectBLE()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500 text-forest-950 font-extrabold text-sm shadow-lg font-hindi transition">
+                        🔵 Bluetooth स्कैन करें और जोड़ें
+                    </button>
+                </div>
+
+                <!-- TAB 2: Wi-Fi / Hotspot -->
+                <div id="hwTabWifi" class="hidden space-y-3.5">
+                    <p class="text-xs sm:text-sm text-emerald-100/90 font-hindi leading-relaxed">
+                        अपने फोन को ESP32 के Wi-Fi (<strong>VASUNDHARA_STICK</strong>, पासवर्ड: <code>12345678</code>) से जोड़ें और नीचे IP डालकर कनेक्ट करें।
+                    </p>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-200 mb-1.5 font-hindi">ESP32 IP पता (Default: 192.168.4.1):</label>
+                        <input type="text" id="wifiIpInput" value="192.168.4.1" placeholder="192.168.4.1"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-emerald-500/35 focus:border-amber-400 focus:outline-none text-sm font-mono text-white">
+                    </div>
+
+                    <div id="wifiHttpsWarning" class="p-3 rounded-xl bg-red-950/75 border border-red-400/40 text-[11px] text-red-100 font-hindi space-y-1 leading-relaxed">
+                        <div class="font-extrabold text-amber-300">⚠️ GitHub Pages (HTTPS) पर Wi-Fi ब्लॉक क्यों होता है?</div>
+                        <div>सुरक्षित <code>https://</code> वेबसाइट से लोकल <code>http://192.168.4.1</code> को Chrome सुरक्षा कारणों से ब्लॉक करता है। इसे चलाने के 2 आसान रास्ते हैं:</div>
+                        <div>• <strong>तरीका 1 (सबसे आसान):</strong> Chrome में ऊपर ताले/सेटिंग आइकन → <em>Site settings</em> → <strong>Insecure content</strong> को <strong>Allow</strong> करें।</div>
+                        <div>• <strong>तरीका 2:</strong> या बिना किसी सेटिंग के सीधे <strong>🔵 Bluetooth BLE</strong> / <strong>🔌 USB OTG</strong> से जोड़ें।</div>
+                    </div>
+
+                    <div id="wifiLiveFeedback" class="hidden p-3 rounded-xl bg-forest-950/90 border border-amber-400/40 text-xs font-bold text-amber-200 font-hindi">
+                        📶 Wi-Fi से संपर्क किया जा रहा है...
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button id="wifiConnectActionBtn" onclick="connectWiFi()" class="py-3 px-3 rounded-xl bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-forest-950 font-extrabold text-xs sm:text-sm shadow-lg font-hindi transition">
+                            📶 Wi-Fi लाइव डेटा शुरू करें
+                        </button>
+                        <button onclick="openWifiDirectCheck()" class="py-3 px-3 rounded-xl bg-forest-800 hover:bg-forest-700 border border-emerald-400/35 text-emerald-100 font-bold text-xs sm:text-sm font-hindi transition">
+                            🌐 ब्राउज़र में 192.168.4.1 जांचें
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 3: USB OTG Serial -->
+                <div id="hwTabUsb" class="hidden space-y-4">
+                    <p class="text-xs sm:text-sm text-emerald-100/90 font-hindi leading-relaxed">
+                        बिना इंटरनेट या ब्लूटूथ के, एक <strong>USB OTG Data Cable</strong> के ज़रिए सीधे ESP32 को फोन या लैपटॉप से जोड़ें (115200 Baud Rate)।
+                    </p>
+                    <div class="p-3 rounded-xl bg-emerald-950/75 border border-emerald-400/30 text-[11px] text-emerald-200 font-hindi space-y-1 leading-relaxed">
+                        <div>⚡ <strong>100% पक्का कनेक्शन:</strong> विज्ञान प्रदर्शनी में बिना किसी रुकावट लाइव डेटा पाने का सबसे भरोसेमंद तरीका।</div>
+                        <div>• सुनिश्चित करें कि केबल <strong>Data Transfer</strong> सपोर्ट करती हो (सिर्फ चार्जिंग वाली केबल नहीं)।</div>
+                    </div>
+                    <button onclick="connectUSBSerial()" class="w-full py-3 rounded-xl bg-gradient-to-r from-sky-400 to-blue-500 hover:from-sky-300 hover:to-blue-400 text-forest-950 font-extrabold text-sm shadow-lg font-hindi transition">
+                        🔌 USB केबल (Serial Port) से जोड़ें
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ESP32 ARDUINO CODE MODAL ==================== -->
+    <div id="espCodeModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-forest-900 border border-emerald-500/35 rounded-2xl max-w-2xl w-full shadow-2xl overflow-hidden flex flex-col max-h-[88vh]">
+            <div class="px-5 py-4 bg-forest-950/90 border-b border-emerald-500/20 flex items-center justify-between shrink-0">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">💻</span>
+                    <div>
+                        <h3 class="text-base font-extrabold text-white font-hindi">ESP32 Arduino IDE फर्मवेयर कोड</h3>
+                        <p class="text-[11px] text-emerald-300/80 font-hindi">Bluetooth BLE, Wi-Fi Hotspot और USB Serial तीनों के लिए</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="copyEsp32Code()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-forest-950 font-extrabold text-xs font-hindi transition">
+                        📋 कोड कॉपी करें
+                    </button>
+                    <button onclick="closeModal('espCodeModal')" class="p-1.5 rounded-lg hover:bg-emerald-800/40 text-emerald-200">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-4 overflow-y-auto code-scroll bg-forest-950/90">
+                <pre id="esp32CodeBlock" class="text-[11px] sm:text-xs font-mono text-emerald-200 leading-relaxed whitespace-pre overflow-x-auto"></pre>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== GEMINI API SETTINGS MODAL ==================== -->
+    <div id="settingsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+        <div class="bg-forest-900 border border-emerald-500/35 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+            <div class="px-5 py-4 bg-forest-950/90 border-b border-emerald-500/20 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="text-lg">⚙️</span>
+                    <h3 class="text-base font-extrabold text-white font-hindi">AI इंजन सेटिंग्स (Gemini API)</h3>
+                </div>
+                <button onclick="closeModal('settingsModal')" class="p-1.5 rounded-lg hover:bg-emerald-800/40 text-emerald-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-4 text-xs sm:text-sm font-hindi">
+                <div class="p-3.5 rounded-xl bg-forest-950/75 border border-emerald-500/25 space-y-1.5 text-emerald-100/90 leading-relaxed">
+                    <p class="font-bold text-amber-300">फ्री Gemini API Key कैसे प्राप्त करें?</p>
+                    <ol class="list-decimal pl-4 space-y-1 text-xs">
+                        <li>अपने फोन में <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" class="text-amber-300 underline font-semibold">aistudio.google.com</a> खोलें और Google खाते से लॉगिन करें।</li>
+                        <li><strong>"Create API Key"</strong> बटन पर टैप करें और बनी हुई Key कॉपी करें।</li>
+                        <li>नीचे बॉक्स में पेस्ट करके <strong>सेव करें</strong> दबाएं (यह केवल आपके फोन के ब्राउज़र में सुरक्षित रहेगी)।</li>
+                    </ol>
+                </div>
+
+                <div>
+                    <label for="apiKeyInput" class="block text-xs font-bold text-emerald-200 mb-1.5">Google Gemini API Key:</label>
+                    <input
+                        type="password"
+                        id="apiKeyInput"
+                        placeholder="AIzaSy..."
+                        class="w-full px-3.5 py-2.5 rounded-xl bg-forest-950 border border-emerald-500/35 focus:border-amber-400 focus:outline-none font-mono text-xs text-white"
+                    />
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button onclick="clearSavedApiKey()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-red-300 hover:bg-red-500/15 transition">
+                        Key हटाएं
+                    </button>
+                    <button onclick="saveCustomApiKey()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-400 hover:bg-amber-300 text-forest-950 shadow transition">
+                        सेव करें (Save)
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== CUSTOM TOAST NOTIFICATION ==================== -->
+    <div id="toastBox" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[92vw] px-4 py-3 rounded-xl bg-forest-950 border border-amber-400/50 text-white shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm font-bold font-hindi">
+        <i data-lucide="bell-ring" class="w-4 h-4 text-amber-400 shrink-0"></i>
+        <span id="toastMessage">संदेश</span>
+    </div>
+
+    <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // ---------------- CONSTANTS & GLOBAL STATE ----------------
+        const BLE_SERVICE_UUID = '4fafc201-1fb5-459e-8fcc-c5c9c331914b';
+        const BLE_CHAR_UUID = 'beb5483e-36e1-4688-b7f5-ea07361b26a8';
+        // Nordic UART Service (NUS) UUIDs so standard ESP32 BLE sketches also work automatically
+        const NUS_SERVICE_UUID = '6e400001-b5a3-f393-e0a9-e50e24dcca9e';
+        const NUS_TX_CHAR_UUID = '6e400003-b5a3-f393-e0a9-e50e24dcca9e';
+        const GAUGE_CIRCUMFERENCE = 2 * Math.PI * 44; // 276.46
+
+        // Leave empty string so preview runtime injects key automatically;
+        // standalone GitHub Pages users can save their free key in Settings (localStorage).
+        const defaultApiKey = "";
+
+        const appState = {
+            moisture: 62,
+            temp: 24.0,
+            ec: 850,
+            connectionType: null, // 'BLE' | 'WIFI' | 'USB' | null
+            bleDevice: null,
+            wifiInterval: null,
+            serialPort: null,
+            serialReader: null,
+            isReadingSerial: false,
+            isSpeaking: false,
+            speechHeartbeat: null,
+            speechCancelRequested: false,
+            currentSpeechQueue: [],
+            testBenchOpen: true
+        };
+
+        // ---------------- ESP32 ARDUINO SKETCH SOURCE ----------------
+        const ESP32_SKETCH = `/*
+ * ============================================================
+ *  VASUNDHARA (वसुन्धरा) - AI Soil & Crop Doctor ESP32 Firmware
+ *  Supports simultaneously:
+ *    1) USB Serial JSON (115200 baud)
+ *    2) Bluetooth Low Energy (BLE) -> VASUNDHARA_STICK
+ *       (Supports both Custom UUID & Nordic UART Service)
+ *    3) Wi-Fi SoftAP -> VASUNDHARA_STICK (http://192.168.4.1/data)
+ *
+ *  Wiring (All Sensors on 3.3V - 100% Safe for ESP32):
+ *    - Capacitive Moisture v1.2 : AOUT -> GPIO 34
+ *    - Analog TDS/EC Sensor     : AOUT -> GPIO 35
+ *    - DS18B20 Temp Sensor      : DATA -> GPIO 4 (4.7k pull-up to 3.3V)
+ * ============================================================
+ */
+
+#include <WiFi.h>
+#include <WebServer.h>
+#include <BLEDevice.h>
+#include <BLEServer.h>
+#include <BLEUtils.h>
+#include <BLE2902.h>
+#include <OneWire.h>
+#include <DallasTemperature.h>
+
+// Pin Definitions
+#define MOISTURE_PIN 34
+#define EC_PIN       35
+#define ONE_WIRE_BUS 4
+
+// Calibration Values (Adjust for your Capacitive Sensor)
+const int DRY_ADC = 3150;   // Sensor reading in open air
+const int WET_ADC = 1250;   // Sensor reading in glass of water
+
+// Custom BLE UUIDs
+#define SERVICE_UUID        "4fafc201-1fb5-459e-8fcc-c5c9c331914b"
+#define CHARACTERISTIC_UUID "beb5483e-36e1-4688-b7f5-ea07361b26a8"
+
+// Nordic UART Service (NUS) UUIDs
+#define NUS_SERVICE_UUID    "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
+#define NUS_TX_CHAR_UUID    "6e400003-b5a3-f393-e0a9-e50e24dcca9e"
+
+// Wi-Fi AP Credentials
+const char* AP_SSID = "VASUNDHARA_STICK";
+const char* AP_PASS = "12345678";
+
+OneWire oneWire(ONE_WIRE_BUS);
+DallasTemperature tempSensor(&oneWire);
+WebServer server(80);
+
+BLECharacteristic *pCharacteristic = nullptr;
+BLECharacteristic *pNusTxCharacteristic = nullptr;
+bool bleDeviceConnected = false;
+
+String latestJson = "{\\"m\\":0,\\"t\\":25.0,\\"ec\\":0}";
+unsigned long lastReadTime = 0;
+
+class VasundharaServerCallbacks : public BLEServerCallbacks {
+  void onConnect(BLEServer* pServer) {
+    bleDeviceConnected = true;
+  }
+  void onDisconnect(BLEServer* pServer) {
+    bleDeviceConnected = false;
+    BLEDevice::startAdvertising();
+  }
+};
+
+// HTTP GET /data with full CORS enabled
+void handleDataRequest() {
+  server.sendHeader("Access-Control-Allow-Origin", "*");
+  server.sendHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  server.sendHeader("Access-Control-Allow-Headers", "*");
+  server.send(200, "application/json", latestJson);
+}
+
+void setup() {
+  Serial.begin(115200);
+  analogReadResolution(12); // 0 - 4095
+
+  // 1. Initialize DS18B20 Temperature Sensor
+  tempSensor.begin();
+
+  // 2. Start Wi-Fi Access Point & Web Server
+  WiFi.softAP(AP_SSID, AP_PASS);
+  server.on("/data", HTTP_GET, handleDataRequest);
+  server.on("/", HTTP_GET, handleDataRequest);
+  server.begin();
+
+  // 3. Initialize BLE Server (Custom + Nordic UART)
+  BLEDevice::init("VASUNDHARA_STICK");
+  BLEServer *pServer = BLEDevice::createServer();
+  pServer->setCallbacks(new VasundharaServerCallbacks());
+
+  BLEService *pService = pServer->createService(SERVICE_UUID);
+  pCharacteristic = pService->createCharacteristic(
+    CHARACTERISTIC_UUID,
+    BLECharacteristic::PROPERTY_READ | BLECharacteristic::PROPERTY_NOTIFY
+  );
+  pCharacteristic->addDescriptor(new BLE2902());
+  pService->start();
+
+  BLEService *pNusService = pServer->createService(NUS_SERVICE_UUID);
+  pNusTxCharacteristic = pNusService->createCharacteristic(
+    NUS_TX_CHAR_UUID,
+    BLECharacteristic::PROPERTY_NOTIFY
+  );
+  pNusTxCharacteristic->addDescriptor(new BLE2902());
+  pNusService->start();
+
+  BLEAdvertising *pAdvertising = BLEDevice::getAdvertising();
+  pAdvertising->addServiceUUID(SERVICE_UUID);
+  pAdvertising->addServiceUUID(NUS_SERVICE_UUID);
+  pAdvertising->setScanResponse(true);
+  BLEDevice::startAdvertising();
+
+  Serial.println("VASUNDHARA ESP32 READY | Wi-Fi: VASUNDHARA_STICK (192.168.4.1/data)");
+}
+
+void loop() {
+  server.handleClient();
+
+  if (millis() - lastReadTime >= 1500) {
+    lastReadTime = millis();
+
+    // Read Soil Moisture (%)
+    int rawM = analogRead(MOISTURE_PIN);
+    int moisture = map(rawM, DRY_ADC, WET_ADC, 0, 100);
+    moisture = constrain(moisture, 0, 100);
+
+    // Read Soil Temperature (C)
+    tempSensor.requestTemperatures();
+    float tempC = tempSensor.getTempCByIndex(0);
+    if (tempC < -20 || tempC > 85) {
+      tempC = 25.0; // Fallback if DS18B20 is temporarily disconnected
+    }
+
+    // Read Analog TDS/EC Sensor (uS/cm)
+    int rawEC = analogRead(EC_PIN);
+    float voltage = rawEC * (3.3 / 4095.0);
+    float compensationCoeff = 1.0 + 0.02 * (tempC - 25.0);
+    float compVoltage = voltage / compensationCoeff;
+    float tdsVal = (133.42 * compVoltage * compVoltage * compVoltage
+                  - 255.86 * compVoltage * compVoltage
+                  + 857.39 * compVoltage) * 0.5;
+    int ecValue = constrain((int)(tdsVal * 2.0), 0, 2000);
+    if (moisture < 5) ecValue = 0;
+
+    // Build JSON Payload
+    latestJson = "{\\"m\\":" + String(moisture) +
+                 ",\\"t\\":" + String(tempC, 1) +
+                 ",\\"ec\\":" + String(ecValue) + "}";
+
+    // Output 1: USB Serial
+    Serial.println(latestJson);
+
+    // Output 2: BLE Notify (Both Characteristics)
+    if (bleDeviceConnected) {
+      if (pCharacteristic != nullptr) {
+        pCharacteristic->setValue(latestJson.c_str());
+        pCharacteristic->notify();
+      }
+      if (pNusTxCharacteristic != nullptr) {
+        pNusTxCharacteristic->setValue(latestJson.c_str());
+        pNusTxCharacteristic->notify();
+      }
+    }
+  }
+}`;
+
+        // ---------------- UI HELPERS & TOAST ----------------
+        let toastTimeout = null;
+        function showToast(message) {
+            const box = document.getElementById('toastBox');
+            document.getElementById('toastMessage').textContent = message;
+            box.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+            }, 3800);
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function openHardwareModal() { openModal('hardwareModal'); }
+        function openEspCodeModal() { openModal('espCodeModal'); }
+        function openSettingsModal() {
+            document.getElementById('apiKeyInput').value = localStorage.getItem('vasundhara_gemini_key') || '';
+            openModal('settingsModal');
+        }
+
+        function switchHwTab(tab) {
+            ['ble', 'wifi', 'usb'].forEach(t => {
+                const content = document.getElementById('hwTab' + t.charAt(0).toUpperCase() + t.slice(1));
+                const btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+                if (t === tab) {
+                    content.classList.remove('hidden');
+                    btn.className = 'py-3 px-2 border-b-2 border-amber-400 text-amber-300 bg-emerald-900/30 transition';
+                } else {
+                    content.classList.add('hidden');
+                    btn.className = 'py-3 px-2 border-b-2 border-transparent text-emerald-200/70 hover:text-white transition';
+                }
+            });
+        }
+
+        function toggleTestBench() {
+            appState.testBenchOpen = !appState.testBenchOpen;
+            const body = document.getElementById('testBenchBody');
+            const chevron = document.getElementById('testBenchChevron');
+            if (appState.testBenchOpen) {
+                body.classList.remove('hidden');
+                chevron.classList.add('rotate-180');
+            } else {
+                body.classList.add('hidden');
+                chevron.classList.remove('rotate-180');
+            }
+        }
+
+        // ---------------- API KEY STORAGE ----------------
+        function getActiveApiKey() {
+            const saved = localStorage.getItem('vasundhara_gemini_key');
+            return (saved && saved.trim().length > 10) ? saved.trim() : defaultApiKey;
+        }
+
+        function updateSettingsDot() {
+            const hasSaved = !!(localStorage.getItem('vasundhara_gemini_key') || '').trim();
+            const dot = document.getElementById('settingsKeyDot');
+            dot.className = hasSaved
+                ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 absolute -top-0.5 -right-0.5 border border-forest-950'
+                : 'w-2.5 h-2.5 rounded-full bg-amber-400 absolute -top-0.5 -right-0.5 border border-forest-950';
+        }
+
+        function saveCustomApiKey() {
+            const val = document.getElementById('apiKeyInput').value.trim();
+            if (val) {
+                localStorage.setItem('vasundhara_gemini_key', val);
+                showToast('Gemini API Key सुरक्षित रूप से सेव हो गई!');
+            } else {
+                localStorage.removeItem('vasundhara_gemini_key');
+                showToast('कस्टम API Key हटा दी गई।');
+            }
+            updateSettingsDot();
+            closeModal('settingsModal');
+        }
+
+        function clearSavedApiKey() {
+            localStorage.removeItem('vasundhara_gemini_key');
+            document.getElementById('apiKeyInput').value = '';
+            updateSettingsDot();
+            showToast('सेव की गई API Key हटा दी गई।');
+            closeModal('settingsModal');
+        }
+
+        // ---------------- LIVE GAUGE & ZERO-FAKE GATEKEEPER LOGIC ----------------
+        function updateSensors(moisture, temp, ec) {
+            appState.moisture = Math.max(0, Math.min(100, Math.round(Number(moisture) || 0)));
+            appState.temp = Math.max(0, Math.min(55, parseFloat(Number(temp || 0).toFixed(1))));
+            appState.ec = Math.max(0, Math.min(2000, Math.round(Number(ec) || 0)));
+
+            // Sync numeric labels
+            document.getElementById('valMoisture').textContent = `${appState.moisture}%`;
+            document.getElementById('valTemp').textContent = `${appState.temp}°C`;
+            document.getElementById('valEC').textContent = `${appState.ec}`;
+
+            // Sync Test Bench sliders
+            document.getElementById('slMoisture').value = appState.moisture;
+            document.getElementById('slTemp').value = Math.min(50, Math.max(5, appState.temp));
+            document.getElementById('slEC').value = appState.ec;
+            document.getElementById('slMoistureLbl').textContent = `${appState.moisture}%`;
+            document.getElementById('slTempLbl').textContent = `${appState.temp}°C`;
+            document.getElementById('slECLbl').textContent = `${appState.ec} µS/cm`;
+
+            // 1) Moisture Gauge Color & Offset (red <25%, green 40-75%, blue >80%)
+            const ringM = document.getElementById('ringMoisture');
+            const badgeM = document.getElementById('badgeMoisture');
+            ringM.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - appState.moisture / 100);
+
+            if (appState.moisture < 5) {
+                ringM.style.stroke = '#ef4444';
+                badgeM.textContent = 'हवा में (Air)';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 font-hindi';
+            } else if (appState.moisture < 25) {
+                ringM.style.stroke = '#ef4444';
+                badgeM.textContent = 'बहुत सूखी';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 font-hindi';
+            } else if (appState.moisture < 40) {
+                ringM.style.stroke = '#f59e0b';
+                badgeM.textContent = 'कम नमी';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-hindi';
+            } else if (appState.moisture <= 75) {
+                ringM.style.stroke = '#10b981';
+                badgeM.textContent = 'आदर्श नमी';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-hindi';
+            } else if (appState.moisture <= 80) {
+                ringM.style.stroke = '#38bdf8';
+                badgeM.textContent = 'गीली मिट्टी';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/35 font-hindi';
+            } else {
+                ringM.style.stroke = '#3b82f6';
+                badgeM.textContent = 'अधिक पानी';
+                badgeM.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/25 text-blue-200 border border-blue-400/40 font-hindi';
+            }
+
+            // 2) Temp Gauge Color & Offset (0-55°C: blue <15, green 18-32, orange/red >35)
+            const ringT = document.getElementById('ringTemp');
+            const badgeT = document.getElementById('badgeTemp');
+            ringT.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - appState.temp / 55);
+
+            if (appState.temp < 15) {
+                ringT.style.stroke = '#3b82f6';
+                badgeT.textContent = 'ठंडी मिट्टी';
+                badgeT.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40 font-hindi';
+            } else if (appState.temp < 18) {
+                ringT.style.stroke = '#38bdf8';
+                badgeT.textContent = 'हल्की ठंडक';
+                badgeT.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40 font-hindi';
+            } else if (appState.temp <= 32) {
+                ringT.style.stroke = '#10b981';
+                badgeT.textContent = 'अनुकूल ताप';
+                badgeT.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-hindi';
+            } else if (appState.temp <= 35) {
+                ringT.style.stroke = '#f59e0b';
+                badgeT.textContent = 'हल्की गर्मी';
+                badgeT.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40 font-hindi';
+            } else {
+                ringT.style.stroke = '#f97316';
+                badgeT.textContent = 'उच्च ताप';
+                badgeT.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 font-hindi';
+            }
+
+            // 3) EC Gauge Color & Offset (0-2000: yellow <400, green 400-1200, red >1400)
+            const ringEC = document.getElementById('ringEC');
+            const badgeEC = document.getElementById('badgeEC');
+            ringEC.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - appState.ec / 2000);
+
+            if (appState.ec < 400) {
+                ringEC.style.stroke = '#eab308';
+                badgeEC.textContent = 'कम पोषण';
+                badgeEC.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-yellow-500/20 text-yellow-200 border border-yellow-400/40 font-hindi';
+            } else if (appState.ec <= 1200) {
+                ringEC.style.stroke = '#10b981';
+                badgeEC.textContent = 'उत्तम पोषण';
+                badgeEC.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/35 font-hindi';
+            } else if (appState.ec <= 1400) {
+                ringEC.style.stroke = '#f97316';
+                badgeEC.textContent = 'बढ़ा लवण';
+                badgeEC.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-300 border border-orange-400/40 font-hindi';
+            } else {
+                ringEC.style.stroke = '#ef4444';
+                badgeEC.textContent = 'अधिक लवण';
+                badgeEC.className = 'text-[10px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-400/40 font-hindi';
+            }
+
+            // Zero-Fake Hardware Gatekeeper Enforcement
+            const gatekeeper = document.getElementById('gatekeeperBanner');
+            const ctaBtn = document.getElementById('analyzeCtaBtn');
+            if (appState.moisture < 5) {
+                gatekeeper.classList.remove('hidden');
+                ctaBtn.disabled = true;
+            } else {
+                gatekeeper.classList.add('hidden');
+                ctaBtn.disabled = false;
+            }
+        }
+
+        function onSliderInput() {
+            const m = document.getElementById('slMoisture').value;
+            const t = document.getElementById('slTemp').value;
+            const ec = document.getElementById('slEC').value;
+            updateSensors(m, t, ec);
+        }
+
+        function applyPreset(m, t, ec, label) {
+            updateSensors(m, t, ec);
+            showToast(`प्रीसेट लागू किया गया: ${label}`);
+        }
+
+        function selectCropChip(cropName) {
+            document.getElementById('cropInput').value = cropName;
+            if (appState.moisture >= 5) {
+                analyzeSoilWithAI();
+            } else {
+                showToast('⚠️ पहले स्टिक को मिट्टी में लगाएं (नमी >= 5%)');
+            }
+        }
+
+        // ---------------- CONNECTION STATUS UI ----------------
+        function setConnectionStatus(type, label) {
+            appState.connectionType = type;
+            const pill = document.getElementById('connectionPill');
+            const dot = document.getElementById('statusDot');
+            const txt = document.getElementById('statusText');
+            const discBtn = document.getElementById('quickDisconnectBtn');
+
+            if (type) {
+                pill.className = 'inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 font-semibold font-hindi';
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+                txt.textContent = `कनेक्टेड (${type}): ${label}`;
+                discBtn.classList.remove('hidden');
+            } else {
+                pill.className = 'inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-200 font-semibold font-hindi';
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+                txt.textContent = 'डिस्कनेक्टेड (टेस्ट बेंच मोड सक्रिय)';
+                discBtn.classList.add('hidden');
+            }
+        }
+
+        // Parse Incoming ESP32 Payload (JSON or CSV)
+        function parseIncomingPayload(rawString) {
+            const clean = rawString.trim();
+            if (!clean) return;
+            try {
+                if (clean.startsWith('{') && clean.endsWith('}')) {
+                    const obj = JSON.parse(clean);
+                    const m = obj.m ?? obj.moisture ?? appState.moisture;
+                    const t = obj.t ?? obj.temp ?? appState.temp;
+                    const ec = obj.ec ?? obj.tds ?? appState.ec;
+                    updateSensors(m, t, ec);
+                    return;
+                }
+                // CSV format: 55,24.5,620
+                const parts = clean.split(',').map(s => parseFloat(s.trim()));
+                if (parts.length >= 3 && parts.every(n => !isNaN(n))) {
+                    updateSensors(parts[0], parts[1], parts[2]);
+                }
+            } catch (e) {
+                // Ignore partial/malformed serial chunks
+            }
+        }
+
+        async function disconnectHardware() {
+            // Stop BLE
+            if (appState.bleDevice && appState.bleDevice.gatt.connected) {
+                appState.bleDevice.gatt.disconnect();
+            }
+            appState.bleDevice = null;
+
+            // Stop Wi-Fi polling
+            if (appState.wifiInterval) {
+                clearInterval(appState.wifiInterval);
+                appState.wifiInterval = null;
+            }
+
+            // Stop USB Serial
+            appState.isReadingSerial = false;
+            try {
+                if (appState.serialReader) {
+                    await appState.serialReader.cancel();
+                    appState.serialReader = null;
+                }
+                if (appState.serialPort) {
+                    await appState.serialPort.close();
+                    appState.serialPort = null;
+                }
+            } catch (e) {
+                // Safe close
+            }
+
+            setConnectionStatus(null, '');
+            showToast('हार्डवेयर डिस्कनेक्ट कर दिया गया।');
+        }
+
+        // ---------------- 1. BLUETOOTH BLE CONNECTION ----------------
+        function setBleFeedback(msg, isError = false) {
+            const box = document.getElementById('bleLiveFeedback');
+            const txt = document.getElementById('bleLiveFeedbackText');
+            box.classList.remove('hidden');
+            txt.textContent = msg;
+            if (isError) {
+                box.className = 'p-3 rounded-xl bg-red-950/90 border border-red-400/50 text-xs font-bold text-red-200 font-hindi flex items-center gap-2';
+            } else {
+                box.className = 'p-3 rounded-xl bg-emerald-950/90 border border-emerald-400/40 text-xs font-bold text-emerald-200 font-hindi flex items-center gap-2';
+            }
+        }
+
+        async function connectBLE() {
+            const ua = navigator.userAgent || '';
+            const isInAppWebView = /FBAN|FBAV|Instagram|WhatsApp|wv\)/i.test(ua);
+
+            if (!navigator.bluetooth) {
+                const errMsg = isInAppWebView
+                    ? '⚠️ यह ऐप अभी किसी इन-ऐप ब्राउज़र में खुला है। कृपया इसे सीधे Google Chrome में खोलें।'
+                    : '⚠️ इस ब्राउज़र में Web Bluetooth उपलब्ध नहीं है। कृपया Android या Laptop पर Google Chrome खोलें और फोन की Location (GPS) चालू रखें।';
+                setBleFeedback(errMsg, true);
+                showToast(errMsg);
+                return;
+            }
+
+            await disconnectHardware();
+
+            const showAll = document.getElementById('bleShowAllCheckbox').checked;
+            const optionalServicesList = [BLE_SERVICE_UUID, NUS_SERVICE_UUID];
+            const requestOptions = showAll
+                ? { acceptAllDevices: true, optionalServices: optionalServicesList }
+                : {
+                    filters: [
+                        { services: [BLE_SERVICE_UUID] },
+                        { services: [NUS_SERVICE_UUID] },
+                        { namePrefix: 'VASUNDHARA' },
+                        { namePrefix: 'ESP32' }
+                    ],
+                    optionalServices: optionalServicesList
+                };
+
+            const btn = document.getElementById('bleConnectActionBtn');
+            btn.disabled = true;
+            btn.textContent = '🔍 ESP32 खोजा जा रहा है...';
+            setBleFeedback('🔍 ESP32 खोजा जा रहा है... (सुनिश्चित करें कि फोन का Bluetooth और Location/GPS दोनों ON हैं)');
+
+            try {
+                const device = await navigator.bluetooth.requestDevice(requestOptions);
+                appState.bleDevice = device;
+
+                setBleFeedback(`🔗 "${device.name || 'ESP32'}" से जुड़ रहा है...`);
+                btn.textContent = '🔗 जुड़ रहा है...';
+
+                device.addEventListener('gattserverdisconnected', () => {
+                    if (appState.connectionType === 'BLE') {
+                        setConnectionStatus(null, '');
+                        showToast('Bluetooth स्टिक डिस्कनेक्ट हो गई।');
+                    }
+                });
+
+                const server = await device.gatt.connect();
+                let characteristic = null;
+
+                // Try Custom Vasundhara Service first, then Nordic UART Service (NUS)
+                try {
+                    const service = await server.getPrimaryService(BLE_SERVICE_UUID);
+                    characteristic = await service.getCharacteristic(BLE_CHAR_UUID);
+                } catch (e1) {
+                    const nusService = await server.getPrimaryService(NUS_SERVICE_UUID);
+                    characteristic = await nusService.getCharacteristic(NUS_TX_CHAR_UUID);
+                }
+
+                await characteristic.startNotifications();
+                characteristic.addEventListener('characteristicvaluechanged', (event) => {
+                    const text = new TextDecoder('utf-8').decode(event.target.value);
+                    parseIncomingPayload(text);
+                });
+
+                // Also read initial value if supported
+                try {
+                    const initVal = await characteristic.readValue();
+                    parseIncomingPayload(new TextDecoder('utf-8').decode(initVal));
+                } catch (_) {}
+
+                setBleFeedback('✅ लाइव जुड़ा हुआ!');
+                setConnectionStatus('BLE', device.name || 'VASUNDHARA_STICK');
+                closeModal('hardwareModal');
+                showToast(`✅ लाइव जुड़ा हुआ: ${device.name || 'VASUNDHARA_STICK'}`);
+            } catch (err) {
+                let reason = 'Bluetooth कनेक्शन रद्द हुआ या डिवाइस नहीं चुना गया।';
+                if (err && err.name === 'NotFoundError') {
+                    reason = '❌ कोई डिवाइस नहीं चुना गया। कृपया फोन की Location (GPS) और Bluetooth ON करके दोबारा स्कैन करें।';
+                } else if (err && err.name === 'SecurityError') {
+                    reason = '❌ ब्राउज़र ने Bluetooth की अनुमति नहीं दी। Chrome की Site Settings में Bluetooth Allow करें।';
+                } else if (err && err.message) {
+                    reason = `❌ कनेक्शन विफल: सुनिश्चित करें कि इस ESP32 में वसुन्धरा कोड अपलोड है (${err.message})`;
+                }
+                setBleFeedback(reason, true);
+                showToast(reason);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '🔵 Bluetooth स्कैन करें और जोड़ें';
+            }
+        }
+
+        // ---------------- 2. WI-FI / HOTSPOT POLLING CONNECTION ----------------
+        function openWifiDirectCheck() {
+            const ip = document.getElementById('wifiIpInput').value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '') || '192.168.4.1';
+            window.open(`http://${ip}/data`, '_blank', 'noopener,noreferrer');
+        }
+
+        async function connectWiFi() {
+            const ip = document.getElementById('wifiIpInput').value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+            const feedback = document.getElementById('wifiLiveFeedback');
+            const btn = document.getElementById('wifiConnectActionBtn');
+
+            if (!ip) {
+                showToast('कृपया सही IP पता डालें (जैसे: 192.168.4.1)');
+                return;
+            }
+            await disconnectHardware();
+
+            const url = `http://${ip}/data`;
+            const isHttpsPage = window.location.protocol === 'https:';
+
+            feedback.classList.remove('hidden');
+            feedback.className = 'p-3 rounded-xl bg-forest-950/90 border border-amber-400/40 text-xs font-bold text-amber-200 font-hindi';
+            feedback.textContent = `📶 http://${ip}/data से जुड़ने का प्रयास हो रहा है...`;
+            btn.disabled = true;
+            btn.textContent = '📶 जुड़ रहा है...';
+
+            const fetchOnce = async () => {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), 2200);
+                try {
+                    const res = await fetch(url, { mode: 'cors', cache: 'no-store', signal: controller.signal });
+                    clearTimeout(timer);
+                    if (!res.ok) throw new Error('HTTP_' + res.status);
+                    const text = await res.text();
+                    parseIncomingPayload(text);
+                    return { ok: true };
+                } catch (err) {
+                    clearTimeout(timer);
+                    return { ok: false, error: err };
+                }
+            };
+
+            const result = await fetchOnce();
+            btn.disabled = false;
+            btn.textContent = '📶 Wi-Fi लाइव डेटा शुरू करें';
+
+            if (!result.ok) {
+                feedback.className = 'p-3 rounded-xl bg-red-950/90 border border-red-400/50 text-xs font-bold text-red-200 font-hindi leading-relaxed';
+                if (isHttpsPage) {
+                    feedback.innerHTML = `❌ <strong>HTTPS सुरक्षा ब्लॉक या Wi-Fi बंद है:</strong><br>1) पहले फोन की Wi-Fi सेटिंग में <strong>VASUNDHARA_STICK</strong> से जुड़ें।<br>2) Chrome में ऊपर ताले/सेटिंग आइकन दबाकर <strong>Site settings → Insecure content → Allow</strong> करें, या सीधे <strong>Bluetooth BLE</strong> से जोड़ें।`;
+                } else {
+                    feedback.textContent = `❌ ${ip} से जवाब नहीं मिला। सुनिश्चित करें कि आप ESP32 के Wi-Fi (VASUNDHARA_STICK) से जुड़े हैं।`;
+                }
+                showToast('Wi-Fi कनेक्शन नहीं हो सका — नीचे कारण देखें।');
+                return;
+            }
+
+            feedback.className = 'p-3 rounded-xl bg-emerald-950/90 border border-emerald-400/50 text-xs font-bold text-emerald-200 font-hindi';
+            feedback.textContent = `✅ लाइव जुड़ा हुआ (${ip})`;
+            setConnectionStatus('Wi-Fi', ip);
+            closeModal('hardwareModal');
+            showToast(`✅ Wi-Fi (${ip}) लाइव कनेक्शन शुरू हो गया!`);
+
+            appState.wifiInterval = setInterval(async () => {
+                const poll = await fetchOnce();
+                if (!poll.ok && appState.connectionType === 'WIFI') {
+                    setConnectionStatus('Wi-Fi', `${ip} (पुनः प्रयास...)`);
+                } else if (poll.ok && appState.connectionType === 'WIFI') {
+                    setConnectionStatus('Wi-Fi', ip);
+                }
+            }, 2000);
+        }
+
+        // ---------------- 3. USB OTG WEB SERIAL CONNECTION ----------------
+        async function connectUSBSerial() {
+            if (!('serial' in navigator)) {
+                showToast('इस ब्राउज़र में Web Serial (USB) समर्थित नहीं है। कृपया Chrome/Edge उपयोग करें।');
+                return;
+            }
+            await disconnectHardware();
+
+            try {
+                const port = await navigator.serial.requestPort();
+                await port.open({ baudRate: 115200 });
+                appState.serialPort = port;
+                appState.isReadingSerial = true;
+
+                setConnectionStatus('USB', 'Serial 115200');
+                closeModal('hardwareModal');
+                showToast('USB केबल से वसुन्धरा स्टिक जुड़ गई!');
+
+                const textDecoder = new TextDecoderStream();
+                port.readable.pipeTo(textDecoder.writable);
+                const reader = textDecoder.readable.getReader();
+                appState.serialReader = reader;
+
+                let buffer = '';
+                while (appState.isReadingSerial) {
+                    const { value, done } = await reader.read();
+                    if (done) break;
+                    buffer += value;
+                    const lines = buffer.split(/\r?\n/);
+                    buffer = lines.pop();
+                    for (const line of lines) {
+                        parseIncomingPayload(line);
+                    }
+                }
+            } catch (err) {
+                setConnectionStatus(null, '');
+                showToast('USB पोर्ट कनेक्शन रद्द हुआ या केबल डाटा-सपोर्टेड नहीं है।');
+            }
+        }
+
+        // ---------------- HINDI VOICE INPUT (WEB SPEECH API) ----------------
+        function startVoiceRecognition() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                showToast('आपके ब्राउज़र में वॉयस सर्च समर्थित नहीं है। कृपया फसल का नाम टाइप करें।');
+                return;
+            }
+
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'hi-IN';
+            recognition.interimResults = false;
+            recognition.maxAlternatives = 1;
+
+            const micBtn = document.getElementById('micBtn');
+            const listenBar = document.getElementById('voiceListeningBar');
+
+            recognition.onstart = () => {
+                micBtn.classList.add('mic-active');
+                listenBar.classList.remove('hidden');
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript.trim();
+                document.getElementById('cropInput').value = transcript;
+                showToast(`पहचाना गया: "${transcript}"`);
+                if (appState.moisture >= 5) {
+                    analyzeSoilWithAI();
+                }
+            };
+
+            recognition.onerror = () => {
+                showToast('आवाज़ स्पष्ट नहीं मिली या माइक की अनुमति नहीं दी गई। कृपया दोबारा बोलें।');
+            };
+
+            recognition.onend = () => {
+                micBtn.classList.remove('mic-active');
+                listenBar.classList.add('hidden');
+            };
+
+            try {
+                recognition.start();
+            } catch (e) {
+                showToast('माइक शुरू करने में समस्या आई।');
+            }
+        }
+
+        // ---------------- TRUE LIVE GEMINI AI BACKEND ENGINE ----------------
+        async function fetchWithExponentialBackoff(url, options, maxRetries = 3) {
+            let delay = 1000;
+            for (let attempt = 0; attempt <= maxRetries; attempt++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.status === 429 || response.status >= 500) {
+                        if (attempt < maxRetries) {
+                            await new Promise(res => setTimeout(res, delay));
+                            delay *= 2;
+                            continue;
+                        }
+                    }
+                    return response;
+                } catch (networkErr) {
+                    if (attempt < maxRetries) {
+                        await new Promise(res => setTimeout(res, delay));
+                        delay *= 2;
+                        continue;
+                    }
+                    throw networkErr;
+                }
+            }
+        }
+
+        async function analyzeSoilWithAI() {
+            // Stop any active speech first
+            stopSpeech();
+
+            // Zero-Fake Gatekeeper block
+            if (appState.moisture < 5) {
+                showToast('⚠️ प्रोब हवा में है! पहले स्टिक को मिट्टी में 3 इंच गहरा गाड़ें।');
+                return;
+            }
+
+            const cropInputVal = document.getElementById('cropInput').value.trim();
+            if (!cropInputVal) {
+                showToast('कृपया पहले किसी फसल का नाम लिखें या बोलें।');
+                document.getElementById('cropInput').focus();
+                return;
+            }
+
+            // Toggle Loading UI
+            document.getElementById('reportEmptyState').classList.add('hidden');
+            document.getElementById('reportErrorState').classList.add('hidden');
+            document.getElementById('reportResultState').classList.add('hidden');
+            document.getElementById('reportLoadingState').classList.remove('hidden');
+            document.getElementById('speakReportBtn').disabled = true;
+
+            const ctaBtn = document.getElementById('analyzeCtaBtn');
+            const ctaText = document.getElementById('analyzeBtnText');
+            ctaBtn.disabled = true;
+            ctaText.textContent = 'AI विश्लेषण चल रहा है...';
+
+            const apiKey = getActiveApiKey();
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+            const systemPrompt = `आप 'वसुन्धरा (VASUNDHARA)' के वरिष्ठ भारतीय कृषि वैज्ञानिक (Expert Indian Agricultural Scientist) हैं।
+आपका कार्य किसान द्वारा चुनी गई विशिष्ट फसल की वास्तविक वैज्ञानिक मिट्टी ज़रूरतों (आदर्श नमी %, तापमान °C, और EC µS/cm) की तुलना वर्तमान लाइव सेंसर डेटा से करना है।
+जवाब सरल, व्यावहारिक और स्पष्ट हिंदी (देवनागरी) में दें। रासायनिक खाद के बजाय स्वदेशी व जैविक उपचार (जैसे जीवामृत, वर्मीकम्पोस्ट, नीम खली, मल्चिंग, जल निकासी, सिंचाई प्रबंधन) को प्राथमिकता दें।`;
+
+            const userQuery = `फसल का नाम: "${cropInputVal}"
+वर्तमान लाइव मिट्टी सेंसर डेटा:
+- मिट्टी की नमी (Soil Moisture): ${appState.moisture}%
+- जड़ का तापमान (Root Temperature): ${appState.temp}°C
+- जैव-उर्वरता / चालकता (EC / TDS): ${appState.ec} µS/cm
+
+इस विशिष्ट फसल की वास्तविक ज़रूरतों के अनुसार वर्तमान मिट्टी का सटीक विश्लेषण करें और 3-दिवसीय कार्ययोजना (Day 1, Day 2, Day 3) व हिंदी वॉयस स्क्रिप्ट तैयार करें।`;
+
+            const payload = {
+                contents: [{ parts: [{ text: userQuery }] }],
+                systemInstruction: { parts: [{ text: systemPrompt }] },
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            crop_name: { type: "STRING" },
+                            suitability_score: { type: "INTEGER" },
+                            soil_status: { type: "STRING" },
+                            ideal_ranges: {
+                                type: "OBJECT",
+                                properties: {
+                                    moisture: { type: "STRING" },
+                                    temp: { type: "STRING" },
+                                    ec: { type: "STRING" }
+                                },
+                                required: ["moisture", "temp", "ec"]
+                            },
+                            diagnosis_summary: { type: "STRING" },
+                            day1: {
+                                type: "OBJECT",
+                                properties: {
+                                    title: { type: "STRING" },
+                                    actions: { type: "ARRAY", items: { type: "STRING" } }
+                                },
+                                required: ["title", "actions"]
+                            },
+                            day2: {
+                                type: "OBJECT",
+                                properties: {
+                                    title: { type: "STRING" },
+                                    actions: { type: "ARRAY", items: { type: "STRING" } }
+                                },
+                                required: ["title", "actions"]
+                            },
+                            day3: {
+                                type: "OBJECT",
+                                properties: {
+                                    title: { type: "STRING" },
+                                    actions: { type: "ARRAY", items: { type: "STRING" } }
+                                },
+                                required: ["title", "actions"]
+                            },
+                            voice_script: { type: "STRING" }
+                        },
+                        required: [
+                            "crop_name", "suitability_score", "soil_status",
+                            "ideal_ranges", "diagnosis_summary",
+                            "day1", "day2", "day3", "voice_script"
+                        ]
+                    }
+                }
+            };
+
+            try {
+                const response = await fetchWithExponentialBackoff(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errBody = await response.text();
+                    throw new Error(`API_ERROR_${response.status}: ${errBody}`);
+                }
+
+                const result = await response.json();
+                let rawText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (!rawText) throw new Error('EMPTY_RESPONSE');
+
+                // Clean potential markdown code fences safely
+                rawText = rawText.replace(/^```json\s*/i, '').replace(/^```\s*/i, '').replace(/\s*```$/i, '').trim();
+                const parsed = JSON.parse(rawText);
+
+                renderAIReport(parsed);
+
+            } catch (error) {
+                document.getElementById('reportLoadingState').classList.add('hidden');
+                document.getElementById('reportErrorState').classList.remove('hidden');
+
+                const errMsgEl = document.getElementById('reportErrorMsg');
+                if (!apiKey) {
+                    errMsgEl.innerHTML = 'आप इस ऐप को अलग (GitHub Pages/मोबाइल) पर चला रहे हैं। लाइव AI चलाने के लिए ऊपर <strong>⚙️ सेटिंग्स</strong> में जाकर अपनी फ्री Google Gemini API Key जोड़ें।';
+                } else {
+                    errMsgEl.innerHTML = 'लाइव AI सर्वर से उत्तर नहीं मिल सका। कृपया अपना इंटरनेट कनेक्शन और <strong>⚙️ सेटिंग्स</strong> में डाली गई Gemini API Key जांचें।';
+                }
+            } finally {
+                ctaBtn.disabled = appState.moisture < 5;
+                ctaText.textContent = '✨ AI से मिट्टी जाँचें और 3-दिन का प्लान बनाएं';
+            }
+        }
+
+        function renderAIReport(data) {
+            document.getElementById('reportLoadingState').classList.add('hidden');
+            document.getElementById('reportErrorState').classList.add('hidden');
+            document.getElementById('reportResultState').classList.remove('hidden');
+
+            document.getElementById('reportHeading').textContent = `AI फसल रिपोर्ट: ${data.crop_name}`;
+            document.getElementById('resCropName').textContent = data.crop_name;
+            document.getElementById('resSoilStatus').textContent = data.soil_status;
+            document.getElementById('resSummary').textContent = data.diagnosis_summary;
+
+            const score = Math.max(0, Math.min(100, parseInt(data.suitability_score, 10) || 0));
+            const scoreEl = document.getElementById('resScore');
+            scoreEl.textContent = score;
+            if (score >= 75) {
+                scoreEl.className = 'text-2xl sm:text-3xl font-extrabold text-emerald-400';
+            } else if (score >= 45) {
+                scoreEl.className = 'text-2xl sm:text-3xl font-extrabold text-amber-400';
+            } else {
+                scoreEl.className = 'text-2xl sm:text-3xl font-extrabold text-red-400';
+            }
+
+            // Comparison Table
+            document.getElementById('cmpCurMoisture').textContent = `${appState.moisture}%`;
+            document.getElementById('cmpCurTemp').textContent = `${appState.temp}°C`;
+            document.getElementById('cmpCurEC').textContent = `${appState.ec} µS/cm`;
+
+            document.getElementById('cmpIdealMoisture').textContent = data.ideal_ranges?.moisture || '--';
+            document.getElementById('cmpIdealTemp').textContent = data.ideal_ranges?.temp || '--';
+            document.getElementById('cmpIdealEC').textContent = data.ideal_ranges?.ec || '--';
+
+            // Populate 3-Day Plan
+            const fillDay = (dayKey, titleId, listId) => {
+                const dayObj = data[dayKey] || { title: '', actions: [] };
+                document.getElementById(titleId).textContent = dayObj.title || '';
+                const ul = document.getElementById(listId);
+                ul.innerHTML = '';
+                (dayObj.actions || []).forEach(action => {
+                    const li = document.createElement('li');
+                    li.textContent = action;
+                    ul.appendChild(li);
+                });
+            };
+
+            fillDay('day1', 'day1Title', 'day1Actions');
+            fillDay('day2', 'day2Title', 'day2Actions');
+            fillDay('day3', 'day3Title', 'day3Actions');
+
+            // Build structured sentence-by-sentence Hindi TTS Queue (Summary + Day 1 + Day 2 + Day 3)
+            appState.currentSpeechQueue = buildHindiSpeechChunks(data);
+            document.getElementById('speakReportBtn').disabled = false;
+
+            // Smooth scroll to report on mobile
+            document.getElementById('aiReportContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ---------------- CHUNKED SENTENCE-BY-SENTENCE HINDI TTS ENGINE ----------------
+        function splitIntoShortHindiChunks(text) {
+            if (!text) return [];
+            // Split on Devanagari danda (।), full stop, exclamation, question mark, or newlines
+            return text
+                .replace(/\s+/g, ' ')
+                .split(/(?<=[।.!?])\s+|\n+/)
+                .map(s => s.trim())
+                .filter(s => s.length > 1);
+        }
+
+        function buildHindiSpeechChunks(data) {
+            const chunks = [];
+
+            // 1. Short Crop & Soil Verdict
+            const intro = `${data.crop_name} की मिट्टी जांच रिपोर्ट। मिट्टी की स्थिति: ${data.soil_status}।`;
+            chunks.push(...splitIntoShortHindiChunks(intro));
+            if (data.diagnosis_summary) {
+                chunks.push(...splitIntoShortHindiChunks(data.diagnosis_summary));
+            }
+
+            // 2. Explicit Day 1, Day 2, Day 3 Action Plan
+            const addDayChunks = (dayPrefix, dayObj) => {
+                if (!dayObj) return;
+                const actionsList = Array.isArray(dayObj.actions) ? dayObj.actions : [];
+                const titlePart = dayObj.title ? `${dayObj.title}। ` : '';
+                if (actionsList.length > 0) {
+                    chunks.push(...splitIntoShortHindiChunks(`${dayPrefix}: ${titlePart}${actionsList[0]}`));
+                    for (let i = 1; i < actionsList.length; i++) {
+                        chunks.push(...splitIntoShortHindiChunks(actionsList[i]));
+                    }
+                } else if (titlePart) {
+                    chunks.push(...splitIntoShortHindiChunks(`${dayPrefix}: ${titlePart}`));
+                }
+            };
+
+            addDayChunks('पहला दिन', data.day1);
+            addDayChunks('दूसरा दिन', data.day2);
+            addDayChunks('तीसरा दिन', data.day3);
+
+            chunks.push('तीन दिन की कार्ययोजना पूरी हुई। धन्यवाद।');
+            return chunks;
+        }
+
+        function clearSpeechHeartbeat() {
+            if (appState.speechHeartbeat) {
+                clearInterval(appState.speechHeartbeat);
+                appState.speechHeartbeat = null;
+            }
+        }
+
+        function stopSpeech() {
+            appState.speechCancelRequested = true;
+            clearSpeechHeartbeat();
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+            appState.isSpeaking = false;
+            document.getElementById('speakBtnLabel').textContent = '🔊 हिंदी में रिपोर्ट सुनें';
+        }
+
+        function toggleSpeechReport() {
+            if (!('speechSynthesis' in window)) {
+                showToast('आपके डिवाइस पर हिंदी स्पीकर (Speech Synthesis) समर्थित नहीं है।');
+                return;
+            }
+
+            if (appState.isSpeaking) {
+                stopSpeech();
+                return;
+            }
+
+            if (!appState.currentSpeechQueue || appState.currentSpeechQueue.length === 0) {
+                showToast('पहले AI से मिट्टी की रिपोर्ट बनाएं।');
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            appState.speechCancelRequested = false;
+            appState.isSpeaking = true;
+
+            const voices = window.speechSynthesis.getVoices();
+            const hindiVoice = voices.find(v => v.lang && v.lang.toLowerCase().includes('hi'));
+
+            // Android Chrome keep-alive heartbeat so speechSynthesis never silently pauses mid-queue
+            clearSpeechHeartbeat();
+            appState.speechHeartbeat = setInterval(() => {
+                if (appState.isSpeaking && !appState.speechCancelRequested) {
+                    if (window.speechSynthesis.paused) {
+                        window.speechSynthesis.resume();
+                    }
+                }
+            }, 3500);
+
+            const queue = [...appState.currentSpeechQueue];
+            let index = 0;
+
+            const speakNextChunk = () => {
+                if (appState.speechCancelRequested || index >= queue.length) {
+                    clearSpeechHeartbeat();
+                    appState.isSpeaking = false;
+                    document.getElementById('speakBtnLabel').textContent = '🔊 हिंदी में रिपोर्ट सुनें';
+                    return;
+                }
+
+                const sentence = queue[index];
+                index += 1;
+
+                // Update live status label showing progression through Day 1, 2, 3
+                const labelEl = document.getElementById('speakBtnLabel');
+                if (sentence.startsWith('पहला दिन')) {
+                    labelEl.textContent = '⏹️ दिन 1 बोला जा रहा है...';
+                } else if (sentence.startsWith('दूसरा दिन')) {
+                    labelEl.textContent = '⏹️ दिन 2 बोला जा रहा है...';
+                } else if (sentence.startsWith('तीसरा दिन')) {
+                    labelEl.textContent = '⏹️ दिन 3 बोला जा रहा है...';
+                } else {
+                    labelEl.textContent = '⏹️ दिन 1, 2, 3 बोला जा रहा है...';
+                }
+
+                const utterance = new SpeechSynthesisUtterance(sentence);
+                utterance.lang = 'hi-IN';
+                utterance.rate = 0.95;
+                utterance.pitch = 1.0;
+                if (hindiVoice) utterance.voice = hindiVoice;
+
+                utterance.onend = () => {
+                    if (!appState.speechCancelRequested) {
+                        setTimeout(speakNextChunk, 120);
+                    }
+                };
+
+                utterance.onerror = (ev) => {
+                    if (appState.speechCancelRequested || ev.error === 'interrupted' || ev.error === 'canceled') {
+                        return;
+                    }
+                    // Skip problematic chunk instead of aborting Day 1-3 playback
+                    setTimeout(speakNextChunk, 120);
+                };
+
+                window.speechSynthesis.speak(utterance);
+            };
+
+            speakNextChunk();
+        }
+
+        // ---------------- COPY ESP32 CODE (iFrame-Safe execCommand) ----------------
+        function copyEsp32Code() {
+            const tempTextarea = document.createElement('textarea');
+            tempTextarea.value = ESP32_SKETCH;
+            tempTextarea.style.position = 'fixed';
+            tempTextarea.style.opacity = '0';
+            document.body.appendChild(tempTextarea);
+            tempTextarea.select();
+            tempTextarea.setSelectionRange(0, 99999);
+
+            try {
+                const success = document.execCommand('copy');
+                if (success) {
+                    showToast('📋 पूरा ESP32 Arduino कोड कॉपी हो गया!');
+                } else {
+                    showToast('कॉपी नहीं हो सका, कृपया कोड सेलेक्ट करके कॉपी करें।');
+                }
+            } catch (err) {
+                showToast('कॉपी करने में त्रुटि आई।');
+            } finally {
+                document.body.removeChild(tempTextarea);
+            }
+        }
+
+        // ---------------- APP INITIALIZATION ----------------
+        window.addEventListener('DOMContentLoaded', () => {
+            const codeBlock = document.getElementById('esp32CodeBlock');
+            if (codeBlock) {
+                codeBlock.textContent = ESP32_SKETCH;
+            }
+            updateSettingsDot();
+            updateSensors(62, 24.0, 850);
+
+            // Pre-load voices for speech synthesis
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.getVoices();
+            }
+        });
+    </script>
+</body>
+</html>
+```
